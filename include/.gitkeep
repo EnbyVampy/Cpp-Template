@@ -1,0 +1,2 @@
+# Place shared/public header files (.h / .hpp) in this directory.
+# They are automatically visible to the executable target via target_include_directories.

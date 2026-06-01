@@ -1,0 +1,180 @@
+# =============================================================================
+# C++ PROJECT .gitignore
+# =============================================================================
+
+# ─── Build Output ─────────────────────────────────────────────────────────────
+build/
+out/
+dist/
+install/
+_build/
+
+# CMake generated (avoid in-source builds, but catch accidents)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+cmake_uninstall.cmake
+CTestTestfile.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+Makefile
+*.cmake
+!CMakeLists.txt          # keep hand-written CMake files
+
+# Compiled / linked output
+*.exe
+*.dll
+*.so
+*.so.*
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.map
+*.obj
+*.o
+
+# ─── IDEs ─────────────────────────────────────────────────────────────────────
+
+## Visual Studio / MSVC
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.vcproj
+*.ncb
+*.sdf
+*.opensdf
+*.suo
+*.user
+*.aps
+ipch/
+x64/
+x86/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+## VS Code
+.vscode/
+
+## JetBrains (CLion, Rider, etc.)
+.idea/
+*.iml
+*.iws
+cmake-build-*/
+
+## Eclipse CDT
+.project
+.cproject
+.settings/
+
+## Xcode
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+xcuserdata/
+
+## Qt Creator
+*.pro.user
+*.qbs.user
+CMakeLists.txt.user
+
+## Code::Blocks
+*.cbp
+*.layout
+*.depend
+
+# ─── AI & Copilot Tools ───────────────────────────────────────────────────────
+
+## GitHub Copilot
+.github/copilot-instructions.md
+
+## Cursor
+.cursor/
+.cursorignore
+.cursorindexingignore
+
+## Windsurf / Codeium
+.windsurf/
+.codeium/
+
+## Aider
+.aider*
+.aider.chat.history.md
+.aider.input.history
+
+## Google Gemini / Antigravity
+.gemini/
+
+## Continue
+.continue/
+
+## Supermaven
+.supermaven/
+
+## General AI context/cache files
+*.ai-cache
+.ai/
+
+# ─── OS & Shell ───────────────────────────────────────────────────────────────
+
+## Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+## Linux
+*~
+.fuse_hidden*
+.Trash-*
+.nfs*
+
+# ─── Editor Temp Files ────────────────────────────────────────────────────────
+*.swp
+*.swo
+*.bak
+*.tmp
+*.orig
+\#*\#
+.#*
+
+# ─── Dependency Managers ──────────────────────────────────────────────────────
+# vcpkg
+vcpkg_installed/
+.vcpkg-root
+
+# Conan
+conanbuildinfo.*
+conaninfo.txt
+graph_info.json
+.conan/
+
+# Hunter
+_ExternalProject/
+
+# ─── Sanitizer / Profiler Output ──────────────────────────────────────────────
+*.gcno
+*.gcda
+*.gcov
+gmon.out
+callgrind.out.*
+cachegrind.out.*
+massif.out.*
+perf.data
+perf.data.old

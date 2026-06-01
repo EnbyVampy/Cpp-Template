@@ -1,0 +1,36 @@
+# Normalize line endings to LF in the repository; let Git handle
+# checkout conversions per-platform via core.autocrlf / eol settings.
+
+* text=auto
+
+# C++ source
+*.cpp   text eol=lf
+*.cc    text eol=lf
+*.cxx   text eol=lf
+*.c     text eol=lf
+*.hpp   text eol=lf
+*.hh    text eol=lf
+*.hxx   text eol=lf
+*.h     text eol=lf
+*.inl   text eol=lf
+
+# CMake
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+
+# Docs / config
+*.md        text eol=lf
+*.txt       text eol=lf
+*.json      text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+.gitignore  text eol=lf
+.gitattributes text eol=lf
+
+# Compiled output — treat as binary
+*.exe  binary
+*.dll  binary
+*.so   binary
+*.a    binary
+*.lib  binary
+*.pdb  binary
