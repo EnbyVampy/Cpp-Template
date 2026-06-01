@@ -10,9 +10,12 @@ project(
     LANGUAGES CXX
 )
 
-# ─────────────────────────────────────────────────────────────────────────────
+# Register the cmake/ directory so custom modules can be included by name
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+
+# -----------------------------------------------------------------------------
 # Global C++ Standard
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)

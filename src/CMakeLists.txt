@@ -9,11 +9,8 @@ target_include_directories(${PROJECT_NAME}
         "${PROJECT_SOURCE_DIR}/include"
 )
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Compiler Warnings
-# ─────────────────────────────────────────────────────────────────────────────
-if(MSVC)
-    target_compile_options(${PROJECT_NAME} PRIVATE /W4 /WX)
-else()
-    target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-endif()
+# -----------------------------------------------------------------------------
+# Compiler Warnings — defined in cmake/CompilerWarnings.cmake
+# -----------------------------------------------------------------------------
+include(CompilerWarnings)
+target_apply_warnings(${PROJECT_NAME})
