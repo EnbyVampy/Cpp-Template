@@ -1,0 +1,64 @@
+# =============================================================================
+# .clang-format — Code style for this C++ project
+#
+# Applied automatically by:
+#   - Visual Studio (Tools > Options > Text Editor > C/C++ > Code Style)
+#   - VS Code with the "C/C++" or "clangd" extension
+#   - CLion (built-in)
+#   - Command line: clang-format -i src/**/*.cpp include/**/*.hpp
+# =============================================================================
+
+Language: Cpp
+BasedOnStyle: LLVM
+
+# ── Indentation ───────────────────────────────────────────────────────────────
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+IndentPPDirectives: BeforeHash
+
+# ── Line length ───────────────────────────────────────────────────────────────
+ColumnLimit: 100
+
+# ── Braces ────────────────────────────────────────────────────────────────────
+BreakBeforeBraces: Allman        # each brace on its own line
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Inline
+
+# ── Spacing ───────────────────────────────────────────────────────────────────
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInAngles: Never
+SpacesInContainerLiterals: false
+SpaceAfterTemplateKeyword: true
+
+# ── Includes ──────────────────────────────────────────────────────────────────
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  # Project headers first  (#include "myheader.h")
+  - Regex:    '^"'
+    Priority: 1
+  # System / third-party headers (#include <...>)
+  - Regex:    '^<'
+    Priority: 2
+
+# ── Alignment ─────────────────────────────────────────────────────────────────
+AlignConsecutiveAssignments:
+  Enabled: false
+AlignConsecutiveDeclarations:
+  Enabled: false
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 1
+
+# ── Pointer / reference style ─────────────────────────────────────────────────
+PointerAlignment: Left           # int* ptr  not  int *ptr
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+Cpp11BracedListStyle: true
+Standard: c++17
