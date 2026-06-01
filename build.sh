@@ -42,7 +42,8 @@ else
 fi
 
 # ─── Read project name from CMakeLists.txt ────────────────────────────────────
-PROJECT_NAME=$(grep -oP 'project\(\s*\K[A-Za-z][A-Za-z0-9_\-]+' CMakeLists.txt | head -1)
+# project() is multi-line; name is on the line after 'project('
+PROJECT_NAME=$(awk '/^\s*project\s*\(/{getline; gsub(/#.*/,""); gsub(/[[:space:]]/,""); print; exit}' CMakeLists.txt)
 [[ -n "$PROJECT_NAME" ]] || fail "Could not parse project name from CMakeLists.txt."
 
 # ─── Helper: find the compiled executable ─────────────────────────────────────

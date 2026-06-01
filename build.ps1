@@ -1,18 +1,18 @@
 <#
 .SYNOPSIS
-    CMake build task runner — usage: .\build.ps1 [task]
+    CMake build task runner for Windows PowerShell.
+    Usage: .\build.ps1 [task]
 
 .DESCRIPTION
-    Tasks
-    ─────
-    configure       Configure the project (Debug, generates build/)
-    build     [b]   Configure if needed, then compile (Debug)   [DEFAULT]
-    release   [r]   Configure + compile in Release mode
-    run             Build Debug, then run the executable
-    run-release     Build Release, then run the executable
-    clean     [c]   Delete the build/ directory
-    rebuild         Clean then build Debug
-    help      [h]   Show this task list
+    Tasks:
+      configure       Configure the project (Debug, generates build/)
+      build     [b]   Configure if needed, then compile Debug    [DEFAULT]
+      release   [r]   Configure + compile in Release mode
+      run             Build Debug, then run the executable
+      run-release     Build Release, then run the executable
+      clean     [c]   Delete the build/ directory
+      rebuild         Clean then build Debug
+      help      [h]   Show this task list
 #>
 
 param(
@@ -22,13 +22,17 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-# ─── Colour helpers ───────────────────────────────────────────────────────────
-function Write-Step  ($msg) { Write-Host "`n> $msg" -ForegroundColor Cyan }
-function Write-Ok    ($msg) { Write-Host "  [OK] $msg" -ForegroundColor Green }
-function Write-Fail  ($msg) { Write-Host "  [ERR] $msg" -ForegroundColor Red }
-function Write-Info  ($msg) { Write-Host "  $msg" -ForegroundColor DarkGray }
+# --------------------------------------------------------------------------- #
+# Colour helpers
+# --------------------------------------------------------------------------- #
+function Write-Step ($msg) { Write-Host "`n> $msg" -ForegroundColor Cyan }
+function Write-Ok   ($msg) { Write-Host "  [OK]  $msg" -ForegroundColor Green }
+function Write-Fail ($msg) { Write-Host "  [ERR] $msg" -ForegroundColor Red }
+function Write-Info ($msg) { Write-Host "  $msg" -ForegroundColor DarkGray }
 
-# ─── Locate cmake ─────────────────────────────────────────────────────────────
+# --------------------------------------------------------------------------- #
+# Locate cmake
+# --------------------------------------------------------------------------- #
 $CmakeCmd = Get-Command cmake -ErrorAction SilentlyContinue
 if ($CmakeCmd) {
     $Cmake = $CmakeCmd.Source
@@ -39,17 +43,24 @@ if ($CmakeCmd) {
     exit 1
 }
 
-# ─── Read project name from CMakeLists.txt ────────────────────────────────────
-$ProjectName = (Select-String -Path "CMakeLists.txt" -Pattern 'project\(\s*([A-Za-z][A-Za-z0-9_\-]*)').Matches |
-               Select-Object -First 1 |
-               ForEach-Object { $_.Groups[1].Value }
+# --------------------------------------------------------------------------- #
+# Read project name from CMakeLists.txt
+# --------------------------------------------------------------------------- #
+# project() is multi-line; name is on the line after 'project('
+$Lines       = Get-Content "CMakeLists.txt"
+$ProjIdx     = ($Lines | Select-String -Pattern '^\s*project\s*\(').LineNumber  # 1-based
+$ProjectName = if ($ProjIdx) {
+    ($Lines[$ProjIdx] -replace '#.*', '').Trim().Split()[0]   # next line, strip comments
+} else { $null }
 
 if (-not $ProjectName) {
     Write-Fail "Could not parse project name from CMakeLists.txt."
     exit 1
 }
 
-# ─── Task helpers ─────────────────────────────────────────────────────────────
+# --------------------------------------------------------------------------- #
+# Helper functions
+# --------------------------------------------------------------------------- #
 function Invoke-Configure ([string]$Config = "Debug") {
     Write-Step "Configuring ($Config)..."
     & $Cmake -S . -B build -DCMAKE_BUILD_TYPE=$Config
@@ -66,16 +77,18 @@ function Invoke-Build ([string]$Config = "Debug") {
 }
 
 function Get-ExePath ([string]$Config) {
-    # MSVC multi-config puts the binary under build/bin/<Config>/
-    $Path = "build\bin\$Config\$ProjectName.exe"
-    if (Test-Path $Path) { return $Path }
-    # Single-config generators (Ninja/Makefiles) put it under build/bin/
-    $Path = "build\bin\$ProjectName.exe"
-    if (Test-Path $Path) { return $Path }
+    # MSVC multi-config: build/bin/<Config>/
+    $p = "build\bin\$Config\$ProjectName.exe"
+    if (Test-Path $p) { return $p }
+    # Single-config generators (Ninja / Makefiles): build/bin/
+    $p = "build\bin\$ProjectName.exe"
+    if (Test-Path $p) { return $p }
     return $null
 }
 
-# ─── Tasks ────────────────────────────────────────────────────────────────────
+# --------------------------------------------------------------------------- #
+# Task dispatch
+# --------------------------------------------------------------------------- #
 switch ($Task.ToLower()) {
 
     { $_ -in "configure", "cfg" } {
@@ -132,7 +145,7 @@ switch ($Task.ToLower()) {
 
     { $_ -in "help", "h", "--help", "-h" } {
         Write-Host ""
-        Write-Host "  build.ps1 — Task Runner for $ProjectName" -ForegroundColor Cyan
+        Write-Host "  build.ps1 -- Task Runner for $ProjectName" -ForegroundColor Cyan
         Write-Host ""
         Write-Host "  Usage:  .\build.ps1 [task]" -ForegroundColor White
         Write-Host ""
